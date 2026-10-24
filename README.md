@@ -2,7 +2,7 @@
 
 Artifact for the SANER 2027 submission: *"Representational Separability Without Causal Control: A Mechanistic Interpretability Study of LLM Vulnerability Detection"*.
 
-Applies GemmaScope JumpReLU SAEs, linear probes, and causal interventions to Gemma-2-9B-IT to explain the 94.6% false-positive rate on patched Java code identified in the companion benchmark study.
+Applies GemmaScope JumpReLU SAEs, linear probes, and causal interventions to Gemma-2-9B-IT to explain the 94.6% false-positive rate on patched Java code from CWE-Bench-Java (Li et al., 2025).
 
 Paper: [repository link, anonymised for review]
 

@@ -9,7 +9,8 @@ Two experiments:
   Negative α: steer patched-code activations toward "safe" (FPR reduction)
   Positive α: steer safe code toward "vulnerable" (sensitivity check)
 
-Outputs (INTERVENTIONS_DIR / steering_{model}_{timestamp}/):
+Outputs (results/steering/{model}_{timestamp}/ at the SAE-decomposition best layer,
+         results/steering_layer{L}/{model}_{timestamp}/ with --layer-override L):
     meta.json              -- run parameters and selected features
     steering_curve.json    -- {alpha: {fpr, tpr, n_patched, n_vuln, ...}}
     sample_preds.json      -- per-sample per-alpha predictions
@@ -36,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
-    SAE_DECOMP_DIR, INTERVENTIONS_DIR,
+    SAE_DECOMP_DIR, RESULTS_DIR,
     SAE_WIDTH,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
@@ -275,7 +276,7 @@ def main():
                         help="Hook this layer instead of the SAE decomposition best layer; "
                              "also loads that layer's SAE (default: use SAE decomposition best)")
     parser.add_argument("--run-id", type=str, default=None,
-                        help="Fixed output directory name under INTERVENTIONS_DIR "
+                        help="Fixed output directory name under the results folder "
                              "(default: {model}_{timestamp}). Useful for array jobs "
                              "where multiple features should share one output directory.")
     args = parser.parse_args()
@@ -350,7 +351,8 @@ def main():
     tokenizer, model = load_model(model_id, device=device)
 
     run_id  = args.run_id if args.run_id else f"{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    folder  = "steering" if hook_layer == best_layer else f"steering_layer{hook_layer}"
+    out_dir = RESULTS_DIR / folder / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[steering] Output directory: {out_dir}")
 

@@ -36,7 +36,7 @@ Four conditions (sae / directional modes):
     ablate_XXXXX  -- feature XXXXX ablated (per --mode)
     ablate_both   -- both features ablated simultaneously
 
-Outputs (INTERVENTIONS_DIR / sae_ablation_{model}_{timestamp}/):
+Outputs (RESULTS_DIR / sae_ablation / {sae,dir,dm}_ablation_{model}_{timestamp}/):
     meta.json              -- run parameters, SAE id, feature norms
     ablation_results.json  -- FPR/TPR per condition
     sample_preds.json      -- per-sample predictions per condition
@@ -63,7 +63,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
-    SAE_DECOMP_DIR, INTERVENTIONS_DIR,
+    SAE_DECOMP_DIR, RESULTS_DIR,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
 from core.model_runner import load_model, parse_model_output
@@ -445,7 +445,7 @@ def main():
 
     prefix  = {"sae": "sae_ablation", "directional": "dir_ablation", "dm": "dm_ablation"}[args.mode]
     run_id  = args.run_id or f"{prefix}_{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    out_dir = RESULTS_DIR / "sae_ablation" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[sae_abl] Output → {out_dir}")
 

@@ -13,7 +13,8 @@ Four conditions are run in a single model load:
 Gemma-2 uses tied embeddings (lm_head.weight is embed_tokens.weight). W_U is
 cloned and untied before modification so the input embedding table is never touched.
 
-Outputs (INTERVENTIONS_DIR / ortho_{model}_{timestamp}/):
+Outputs (results/weight_ortho/ortho_{model}_{timestamp}/ at the SAE-decomposition best layer,
+         results/weight_ortho_layer{L}/ortho_{model}_{timestamp}/ with --layer-override L):
     meta.json          -- run parameters and direction norms
     ortho_results.json -- FPR and TPR for each condition
     sample_preds.json  -- per-sample predictions for each condition
@@ -38,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
-    SAE_DECOMP_DIR, INTERVENTIONS_DIR,
+    SAE_DECOMP_DIR, RESULTS_DIR,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
 from core.model_runner import load_model, parse_model_output
@@ -277,7 +278,8 @@ def main():
           f"(tied={model.lm_head.weight.data_ptr() == original_weight.data_ptr()})")
 
     run_id  = args.run_id or f"ortho_{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    folder  = "weight_ortho" if target_layer == best_layer else f"weight_ortho_layer{target_layer}"
+    out_dir = RESULTS_DIR / folder / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[weight_ortho] Output → {out_dir}")
 

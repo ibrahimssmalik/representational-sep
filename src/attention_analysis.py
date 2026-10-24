@@ -11,7 +11,7 @@ mediator of why the model flags patched-but-safe Java as vulnerable.
 
 Uses a single forward pass per sample (output_attentions=True, no generation).
 
-Outputs (INTERVENTIONS_DIR / attention_{model}_{timestamp}/):
+Outputs (results/attention/attention_{model}_{timestamp}/):
     meta.json              -- run parameters
     sample_stats.json      -- per-sample (layer, head) attn_code + entropy
     head_stats.json        -- MW U stats + per-class means for every (layer, head)
@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
-    INTERVENTIONS_DIR,
+    RESULTS_DIR,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
 from core.model_runner import load_model
@@ -389,7 +389,7 @@ def main():
     print(f"[attn] n_layers={n_layers}  n_heads={n_heads}")
 
     run_id  = args.run_id or f"attention_{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    out_dir = RESULTS_DIR / "attention" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[attn] Output → {out_dir}")
 

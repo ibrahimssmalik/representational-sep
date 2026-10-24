@@ -11,7 +11,7 @@
 #
 # --limit 300  : 300 samples per group (~28h at 8 s/inference)
 # --n-alpha 21 : 21 evenly-spaced alpha values (step 20)
-# Results: results/interventions/{run_id}/
+# Results: results/steering/{run_id}/
 # To submit: bsub < jobs/steering_9b.sh
 
 set -euo pipefail
@@ -46,5 +46,5 @@ python src/activation_steering.py \
 
 echo "=========================================="
 echo "Done at $(date)"
-echo "Results: results/interventions/$RUN_ID/"
+echo "Results: results/steering/$RUN_ID/"
 echo "=========================================="

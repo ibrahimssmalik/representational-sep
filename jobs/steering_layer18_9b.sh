@@ -20,7 +20,7 @@
 # --limit 300  : same N as layer-38 run for a directly comparable CI
 # --n-alpha 21 : 21 evenly-spaced alpha values (step 20)
 # Observed runtime for the layer-38 sweep was ~35h; same budget here.
-# Results: results/interventions/{run_id}/
+# Results: results/steering_layer18/{run_id}/
 # To submit: bsub < jobs/steering_layer18_9b.sh
 
 set -euo pipefail
@@ -56,5 +56,5 @@ python src/activation_steering.py \
 
 echo "=========================================="
 echo "Done at $(date)"
-echo "Results: results/interventions/$RUN_ID/"
+echo "Results: results/steering_layer18/$RUN_ID/"
 echo "=========================================="

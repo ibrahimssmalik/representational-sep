@@ -14,7 +14,7 @@ pass per sample, then fit LogisticRegression(C=1.0) + StratifiedKFold(5) per lay
 
 Note: ~22 C samples; vc AUROC is directional only with wide CIs.
 
-Outputs (INTERVENTIONS_DIR / probe_{model}_{timestamp}/):
+Outputs (results/probe/probe_{model}_{timestamp}/):
     meta.json        -- run parameters
     probe_auroc.json -- {layer: {vc: {mean, std, scores}, vp: {...}}}
     probe_auroc.png  -- AUROC curve over layers, intervention layer marked
@@ -40,7 +40,7 @@ from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
     N_LAYERS_2B, N_LAYERS_9B,
-    INTERVENTIONS_DIR,
+    RESULTS_DIR,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
 from core.model_runner import load_model, ResidualStreamExtractor
@@ -285,7 +285,7 @@ def main():
             print(f"[probe] {contrast.upper()} peak: layer {peak_l}  AUROC={peak_auc:.4f}")
 
     run_id  = args.run_id or f"probe_{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    out_dir = RESULTS_DIR / "probe" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[probe] Output → {out_dir}")
 

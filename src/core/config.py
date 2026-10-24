@@ -9,9 +9,6 @@ CODE_ANALYSIS_DIR = ROOT.parent
 CWE_BENCH_ROOT = CODE_ANALYSIS_DIR / "cwe-bench-java"
 SV_BENCH_ROOT  = CODE_ANALYSIS_DIR / "sv-benchmarks"
 
-# CWE-to-pillar mapping
-CWE_MAPPING_FILE = ROOT / "data" / "CodeQL.xlsx"
-
 RESULTS_DIR = ROOT / "results"
 
 # Model IDs
@@ -36,4 +33,3 @@ PILE_FILTER_FREQ = 0.02
 # Output paths
 BASELINE_DIR = RESULTS_DIR / "baseline"
 SAE_DECOMP_DIR = RESULTS_DIR / "sae_decomp"
-INTERVENTIONS_DIR = RESULTS_DIR / "sae_ablation"

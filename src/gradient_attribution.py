@@ -12,7 +12,8 @@ the feature's pre-activation change?" rather than measuring co-occurrence.
 Key design choice: we use z_j (SAE pre-activation) not a_j (JumpReLU output)
 to avoid zero gradients from the Heaviside step function on inactive positions.
 
-Outputs (INTERVENTIONS_DIR / grad_attr_{model}_layer{L}_{timestamp}/):
+Outputs (results/grad_attr_{model}/grad_attr_{model}_layer{L}_{timestamp}/ at the SAE-decomposition best layer,
+         results/grad_attr_layer{L}_{model}/grad_attr_{model}_layer{L}_{timestamp}/ otherwise):
     meta.json                   -- run parameters
     grad_stats_{feat_id}.json   -- per-token-id gradient stats + positional profile
     grad_plot.png               -- positional profile + top-20 tokens by gradient
@@ -37,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from core.config import (
     CWE_BENCH_ROOT, SV_BENCH_ROOT,
     MODEL_2B, MODEL_9B,
-    SAE_DECOMP_DIR, INTERVENTIONS_DIR,
+    SAE_DECOMP_DIR, RESULTS_DIR,
 )
 from core.data_loading import load_cwe_bench_java, load_securibench_micro
 from core.model_runner import load_model
@@ -424,7 +425,8 @@ def main():
     sae = load_sae(args.model, sae_id)
 
     run_id  = args.run_id or f"grad_attr_{args.model}_layer{target_layer}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    out_dir = INTERVENTIONS_DIR / run_id
+    folder  = f"grad_attr_{args.model}" if target_layer == best_layer else f"grad_attr_layer{target_layer}_{args.model}"
+    out_dir = RESULTS_DIR / folder / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[grad_attr] Output -> {out_dir}")
 

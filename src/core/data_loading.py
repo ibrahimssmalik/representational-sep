@@ -273,7 +273,7 @@ def _parse_verdict(yml_file: Path) -> bool | None:
 def _strip_hints(source: str) -> str:
     """
     Remove all SecuriBench/SV-COMP annotation markers that would leak the
-    ground-truth verdict to the model, replicating the prior paper's procedure.
+    ground-truth verdict to the model.
     """
     # Block/javadoc comments: covers @servlet annotations and /* BAD */ /* OK */ markers
     source = re.sub(r'/\*.*?\*/', '', source, flags=re.DOTALL)

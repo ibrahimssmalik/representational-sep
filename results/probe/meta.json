@@ -1,0 +1,11 @@
+{
+  "model": "9b",
+  "n_vuln": 100,
+  "n_patched": 100,
+  "n_safe": 22,
+  "n_layers": 42,
+  "n_folds": 5,
+  "seed": 42,
+  "intervention_layer": 38,
+  "timestamp": "2026-08-07T09:47:30.275025"
+}

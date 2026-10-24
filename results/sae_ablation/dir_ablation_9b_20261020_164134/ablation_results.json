@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.96,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 288,
+      "parse_error_rate": 0.0016666666666666668
+    }
+  },
+  "ablate_13781": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9566666666666667,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 287,
+      "parse_error_rate": 0.0016666666666666668
+    }
+  },
+  "ablate_5780": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9533333333333334,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 286,
+      "parse_error_rate": 0.0
+    }
+  },
+  "ablate_both": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.95,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 285,
+      "parse_error_rate": 0.0016666666666666668
+    }
+  }
+}

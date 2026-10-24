@@ -1,0 +1,10 @@
+{
+  "model": "9b",
+  "n_vuln": 100,
+  "n_patched": 100,
+  "n_verified": 22,
+  "n_layers": 42,
+  "n_heads": 16,
+  "p_thresh": 0.05,
+  "seed": 42
+}

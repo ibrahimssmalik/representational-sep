@@ -1,0 +1,16 @@
+{
+  "prompt": "cwe",
+  "source": "cwe_bench",
+  "subset": null,
+  "seed": 42,
+  "n_patched": 948,
+  "n_vuln": 903,
+  "max_new_tokens": 256,
+  "layer": 38,
+  "sae_id": "layer_38/width_16k/average_l0_64",
+  "features": [
+    13151,
+    10858
+  ],
+  "timestamp": "2026-10-21T06:48:15.635750"
+}

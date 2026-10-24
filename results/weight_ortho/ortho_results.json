@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9633333333333334,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 289
+    }
+  },
+  "ortho_13151": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9633333333333334,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 289
+    }
+  },
+  "ortho_10858": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9666666666666667,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 290
+    }
+  },
+  "ortho_both": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9666666666666667,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 290
+    }
+  }
+}

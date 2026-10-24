@@ -1,0 +1,26 @@
+{
+  "model": "9b",
+  "features": [
+    13781,
+    5780
+  ],
+  "conditions": [
+    "baseline",
+    "ablate_13781",
+    "ablate_5780",
+    "ablate_both"
+  ],
+  "method": "directional_ablation",
+  "best_layer": 38,
+  "target_layer": 18,
+  "sae_id": "layer_18/width_16k/average_l0_71",
+  "n_patched": 300,
+  "n_vuln": 300,
+  "limit": 300,
+  "seed": 42,
+  "timestamp": "2026-10-20T19:40:05.631001",
+  "wdec_norms": {
+    "13781": 1.0,
+    "5780": 1.0
+  }
+}

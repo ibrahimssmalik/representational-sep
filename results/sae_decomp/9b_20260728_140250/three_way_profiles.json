@@ -1,0 +1,2048 @@
+{
+  "37": [
+    {
+      "feature_id": 10783,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 29.97339630126953,
+        "mean_all": 29.97339630126953
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 28.277772903442383,
+        "mean_all": 28.277772903442383
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 35.522945404052734,
+        "mean_all": 35.522945404052734
+      },
+      "test_vuln_vs_patched": {
+        "u": 617990.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 2.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 2764,
+      "vuln": {
+        "n": 903,
+        "n_fire": 702,
+        "freq": 0.7774086378737541,
+        "mean_nz": 13.77292537689209,
+        "mean_all": 10.707191467285156
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 862,
+        "freq": 0.9092827004219409,
+        "mean_nz": 14.35784912109375,
+        "mean_all": 13.055342674255371
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 235968.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 19910.0,
+        "p": 1.399791469802042e-13,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 2269,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 16.635868072509766,
+        "mean_all": 16.635868072509766
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 17.508590698242188,
+        "mean_all": 17.508590698242188
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 1,
+        "freq": 0.045454545454545456,
+        "mean_nz": 12.912005424499512,
+        "mean_all": 0.5869093537330627
+      },
+      "test_vuln_vs_patched": {
+        "u": 245831.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997653207477982e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 6346,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 17.42649269104004,
+        "mean_all": 17.42649269104004
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 18.212562561035156,
+        "mean_all": 18.212562561035156
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 17.79249382019043,
+        "mean_all": 17.79249382019043
+      },
+      "test_vuln_vs_patched": {
+        "u": 281880.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 13133.0,
+        "p": 0.018677234649658203,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 6277,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 18.630226135253906,
+        "mean_all": 18.630226135253906
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 940,
+        "freq": 0.9915611814345991,
+        "mean_nz": 17.982723236083984,
+        "mean_all": 17.830970764160156
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 19.957365036010742,
+        "mean_all": 19.957365036010742
+      },
+      "test_vuln_vs_patched": {
+        "u": 550263.5,
+        "p": 1.0236802988764144e-26,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 2885.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 1746,
+      "vuln": {
+        "n": 903,
+        "n_fire": 13,
+        "freq": 0.014396456256921373,
+        "mean_nz": 13.308083534240723,
+        "mean_all": 0.19158922135829926
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 227,
+        "freq": 0.23945147679324894,
+        "mean_nz": 13.557580947875977,
+        "mean_all": 3.24638295173645
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 16.52652359008789,
+        "mean_all": 16.52652359008789
+      },
+      "test_vuln_vs_patched": {
+        "u": 331367.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 10.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 1332,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 21.39708709716797,
+        "mean_all": 21.39708709716797
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 938,
+        "freq": 0.989451476793249,
+        "mean_nz": 20.407207489013672,
+        "mean_all": 20.19194221496582
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 29.043622970581055,
+        "mean_all": 29.043622970581055
+      },
+      "test_vuln_vs_patched": {
+        "u": 561541.0,
+        "p": 1.7050176453451122e-31,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 15.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 10040,
+      "vuln": {
+        "n": 903,
+        "n_fire": 11,
+        "freq": 0.012181616832779624,
+        "mean_nz": 12.82516860961914,
+        "mean_all": 0.15623128414154053
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 100,
+        "freq": 0.10548523206751055,
+        "mean_nz": 13.372258186340332,
+        "mean_all": 1.4105757474899292
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 17.389448165893555,
+        "mean_all": 17.389448165893555
+      },
+      "test_vuln_vs_patched": {
+        "u": 387747.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 6979,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 20.51314353942871,
+        "mean_all": 20.51314353942871
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 21.141016006469727,
+        "mean_all": 21.141016006469727
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 292082.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997458919295706e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 12808,
+      "vuln": {
+        "n": 903,
+        "n_fire": 602,
+        "freq": 0.6666666666666666,
+        "mean_nz": 13.675110816955566,
+        "mean_all": 9.116741180419922
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 772,
+        "freq": 0.8143459915611815,
+        "mean_nz": 14.438785552978516,
+        "mean_all": 11.758167266845703
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 288425.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 18920.0,
+        "p": 2.609404359255052e-11,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 5426,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 29.540996551513672,
+        "mean_all": 29.540996551513672
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 30.618436813354492,
+        "mean_all": 30.618436813354492
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 31.13304901123047,
+        "mean_all": 31.13304901123047
+      },
+      "test_vuln_vs_patched": {
+        "u": 310007.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 8317.0,
+        "p": 0.9479601979255676,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 4739,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 31.763626098632812,
+        "mean_all": 31.763626098632812
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 31.14649200439453,
+        "mean_all": 31.14649200439453
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 37.350521087646484,
+        "mean_all": 37.350521087646484
+      },
+      "test_vuln_vs_patched": {
+        "u": 521698.5,
+        "p": 1.821594116256024e-16,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 805,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 21.491418838500977,
+        "mean_all": 21.491418838500977
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 20.253135681152344,
+        "mean_all": 20.253135681152344
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 17.93755340576172,
+        "mean_all": 17.93755340576172
+      },
+      "test_vuln_vs_patched": {
+        "u": 608323.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 18728.0,
+        "p": 8.360453995770456e-11,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 15314,
+      "vuln": {
+        "n": 903,
+        "n_fire": 12,
+        "freq": 0.013289036544850499,
+        "mean_nz": 13.464763641357422,
+        "mean_all": 0.1789337545633316
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 94,
+        "freq": 0.09915611814345991,
+        "mean_nz": 15.433533668518066,
+        "mean_all": 1.5303292274475098
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 390842.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11462.0,
+        "p": 0.06057501211762428,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 9112,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 26.922740936279297,
+        "mean_all": 26.922740936279297
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 27.38583755493164,
+        "mean_all": 27.38583755493164
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 25.44294548034668,
+        "mean_all": 25.44294548034668
+      },
+      "test_vuln_vs_patched": {
+        "u": 323854.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 16687.0,
+        "p": 7.262411827468895e-07,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 16102,
+      "vuln": {
+        "n": 903,
+        "n_fire": 898,
+        "freq": 0.9944629014396457,
+        "mean_nz": 15.157683372497559,
+        "mean_all": 15.073753356933594
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 906,
+        "freq": 0.9556962025316456,
+        "mean_nz": 14.692461967468262,
+        "mean_all": 14.041528701782227
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 557584.0,
+        "p": 9.019035137700975e-30,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 20394.0,
+        "p": 8.444741454239398e-15,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 12226,
+      "vuln": {
+        "n": 903,
+        "n_fire": 862,
+        "freq": 0.9545957918050941,
+        "mean_nz": 15.260659217834473,
+        "mean_all": 14.56776237487793
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 783,
+        "freq": 0.8259493670886076,
+        "mean_nz": 14.707279205322266,
+        "mean_all": 12.147468566894531
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 15.136054039001465,
+        "mean_all": 15.136054039001465
+      },
+      "test_vuln_vs_patched": {
+        "u": 579860.0,
+        "p": 3.405183294278592e-40,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 6350.0,
+        "p": 0.9991760849952698,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 191,
+      "vuln": {
+        "n": 903,
+        "n_fire": 124,
+        "freq": 0.13732004429678848,
+        "mean_nz": 13.500727653503418,
+        "mean_all": 1.853920340538025
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 174,
+        "freq": 0.18354430379746836,
+        "mean_nz": 14.33791732788086,
+        "mean_all": 2.631643295288086
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 401682.0,
+        "p": 0.9998292326927185,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 12342.0,
+        "p": 0.013825838454067707,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 13582,
+      "vuln": {
+        "n": 903,
+        "n_fire": 48,
+        "freq": 0.053156146179401995,
+        "mean_nz": 13.076937675476074,
+        "mean_all": 0.6951196193695068
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 137,
+        "freq": 0.14451476793248946,
+        "mean_nz": 13.329326629638672,
+        "mean_all": 1.9262845516204834
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 25.46375274658203,
+        "mean_all": 25.46375274658203
+      },
+      "test_vuln_vs_patched": {
+        "u": 387970.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 1812,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 15.260490417480469,
+        "mean_all": 15.260490417480469
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 947,
+        "freq": 0.9989451476793249,
+        "mean_nz": 15.635157585144043,
+        "mean_all": 15.618664741516113
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 20,
+        "freq": 0.9090909090909091,
+        "mean_nz": 15.340192794799805,
+        "mean_all": 13.945630073547363
+      },
+      "test_vuln_vs_patched": {
+        "u": 332561.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 12319.0,
+        "p": 0.07279753684997559,
+        "significant": false
+      }
+    }
+  ],
+  "38": [
+    {
+      "feature_id": 13522,
+      "vuln": {
+        "n": 903,
+        "n_fire": 1,
+        "freq": 0.0011074197120708748,
+        "mean_nz": 13.520893096923828,
+        "mean_all": 0.01497330330312252
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 123,
+        "freq": 0.12974683544303797,
+        "mean_nz": 14.549860000610352,
+        "mean_all": 1.8877983093261719
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 19.086849212646484,
+        "mean_all": 19.086849212646484
+      },
+      "test_vuln_vs_patched": {
+        "u": 372901.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 14584,
+      "vuln": {
+        "n": 903,
+        "n_fire": 2,
+        "freq": 0.0022148394241417496,
+        "mean_nz": 14.165837287902832,
+        "mean_all": 0.03137505427002907
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 67,
+        "freq": 0.07067510548523206,
+        "mean_nz": 14.163121223449707,
+        "mean_all": 1.0009801387786865
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 31.43461799621582,
+        "mean_all": 31.43461799621582
+      },
+      "test_vuln_vs_patched": {
+        "u": 398735.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 13151,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 16.41231918334961,
+        "mean_all": 16.41231918334961
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 16.989383697509766,
+        "mean_all": 16.989383697509766
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 263874.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997458919295706e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 14874,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 16.448698043823242,
+        "mean_all": 16.448698043823242
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 886,
+        "freq": 0.9345991561181435,
+        "mean_nz": 15.898103713989258,
+        "mean_all": 14.858354568481445
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 608398.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 20174.0,
+        "p": 3.087366313666608e-14,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 10858,
+      "vuln": {
+        "n": 903,
+        "n_fire": 899,
+        "freq": 0.9955703211517165,
+        "mean_nz": 17.66481590270996,
+        "mean_all": 17.586566925048828
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 943,
+        "freq": 0.9947257383966245,
+        "mean_nz": 18.81330680847168,
+        "mean_all": 18.714080810546875
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 286237.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20801.0,
+        "p": 7.047623288181527e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 13294,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 20.481266021728516,
+        "mean_all": 20.481266021728516
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 879,
+        "freq": 0.9272151898734177,
+        "mean_nz": 19.501005172729492,
+        "mean_all": 18.081626892089844
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 19.913524627685547,
+        "mean_all": 19.913524627685547
+      },
+      "test_vuln_vs_patched": {
+        "u": 601655.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 8783.0,
+        "p": 0.8974043130874634,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 9689,
+      "vuln": {
+        "n": 903,
+        "n_fire": 902,
+        "freq": 0.9988925802879292,
+        "mean_nz": 18.4700984954834,
+        "mean_all": 18.449642181396484
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 17.932575225830078,
+        "mean_all": 17.932575225830078
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 560110.0,
+        "p": 7.2618241796059065e-31,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997458919295706e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 11436,
+      "vuln": {
+        "n": 903,
+        "n_fire": 898,
+        "freq": 0.9944629014396457,
+        "mean_nz": 17.967323303222656,
+        "mean_all": 17.867835998535156
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 941,
+        "freq": 0.9926160337552743,
+        "mean_nz": 19.028348922729492,
+        "mean_all": 18.88784408569336
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 19.744722366333008,
+        "mean_all": 19.744722366333008
+      },
+      "test_vuln_vs_patched": {
+        "u": 318275.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 7248.0,
+        "p": 0.99282306432724,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 6348,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 24.346155166625977,
+        "mean_all": 24.346155166625977
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 24.78741455078125,
+        "mean_all": 24.78741455078125
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 21.987712860107422,
+        "mean_all": 21.987712860107422
+      },
+      "test_vuln_vs_patched": {
+        "u": 309856.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20465.0,
+        "p": 5.553656645484019e-15,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 14748,
+      "vuln": {
+        "n": 903,
+        "n_fire": 9,
+        "freq": 0.009966777408637873,
+        "mean_nz": 14.683859825134277,
+        "mean_all": 0.14635075628757477
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 100,
+        "freq": 0.10548523206751055,
+        "mean_nz": 17.851530075073242,
+        "mean_all": 1.883072853088379
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 386828.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11528.0,
+        "p": 0.05437588691711426,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 1617,
+      "vuln": {
+        "n": 903,
+        "n_fire": 38,
+        "freq": 0.042081949058693245,
+        "mean_nz": 14.38437557220459,
+        "mean_all": 0.6053224802017212
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 105,
+        "freq": 0.11075949367088607,
+        "mean_nz": 17.098445892333984,
+        "mean_all": 1.893815279006958
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 397196.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11583.0,
+        "p": 0.04969056323170662,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 12817,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 33.652286529541016,
+        "mean_all": 33.652286529541016
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 34.413150787353516,
+        "mean_all": 34.413150787353516
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 22.620969772338867,
+        "mean_all": 22.620969772338867
+      },
+      "test_vuln_vs_patched": {
+        "u": 311781.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.999323450570849e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 2128,
+      "vuln": {
+        "n": 903,
+        "n_fire": 13,
+        "freq": 0.014396456256921373,
+        "mean_nz": 14.268991470336914,
+        "mean_all": 0.20542289316654205
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 108,
+        "freq": 0.11392405063291139,
+        "mean_nz": 16.33307647705078,
+        "mean_all": 1.8607300519943237
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 384832.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11616.0,
+        "p": 0.04707147181034088,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 9598,
+      "vuln": {
+        "n": 903,
+        "n_fire": 8,
+        "freq": 0.008859357696566999,
+        "mean_nz": 13.862014770507812,
+        "mean_all": 0.1228085458278656
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 60,
+        "freq": 0.06329113924050633,
+        "mean_nz": 14.042203903198242,
+        "mean_all": 0.8887470960617065
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 25.993499755859375,
+        "mean_all": 25.993499755859375
+      },
+      "test_vuln_vs_patched": {
+        "u": 404660.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 11285,
+      "vuln": {
+        "n": 903,
+        "n_fire": 92,
+        "freq": 0.10188261351052048,
+        "mean_nz": 14.053104400634766,
+        "mean_all": 1.4317671060562134
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 293,
+        "freq": 0.3090717299578059,
+        "mean_nz": 15.1375732421875,
+        "mean_all": 4.678596019744873
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 332210.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 13651.0,
+        "p": 0.0011314183939248323,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 13931,
+      "vuln": {
+        "n": 903,
+        "n_fire": 376,
+        "freq": 0.416389811738649,
+        "mean_nz": 16.010787963867188,
+        "mean_all": 6.666728973388672
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 679,
+        "freq": 0.7162447257383966,
+        "mean_nz": 18.69428253173828,
+        "mean_all": 13.38968276977539
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 7,
+        "freq": 0.3181818181818182,
+        "mean_nz": 14.902411460876465,
+        "mean_all": 4.741676330566406
+      },
+      "test_vuln_vs_patched": {
+        "u": 258559.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 15995.5,
+        "p": 7.118552275642287e-06,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 6294,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 19.612674713134766,
+        "mean_all": 19.612674713134766
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 20.32265281677246,
+        "mean_all": 20.32265281677246
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 315594.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997458919295706e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 15920,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 17.03243064880371,
+        "mean_all": 17.03243064880371
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 942,
+        "freq": 0.9936708860759493,
+        "mean_nz": 16.719514846801758,
+        "mean_all": 16.61369514465332
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 21.78278923034668,
+        "mean_all": 21.78278923034668
+      },
+      "test_vuln_vs_patched": {
+        "u": 514674.0,
+        "p": 2.372788651758967e-14,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 266.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 1389,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 19.68848991394043,
+        "mean_all": 19.68848991394043
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 19.15264892578125,
+        "mean_all": 19.15264892578125
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 2,
+        "freq": 0.09090909090909091,
+        "mean_nz": 14.59677791595459,
+        "mean_all": 1.3269797563552856
+      },
+      "test_vuln_vs_patched": {
+        "u": 530869.0,
+        "p": 1.8146959696826815e-19,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 20855.0,
+        "p": 5.029362415254039e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 11728,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 18.934673309326172,
+        "mean_all": 18.934673309326172
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 19.468366622924805,
+        "mean_all": 19.468366622924805
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 16.74090003967285,
+        "mean_all": 16.74090003967285
+      },
+      "test_vuln_vs_patched": {
+        "u": 342255.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 19385.0,
+        "p": 2.702162495496485e-12,
+        "significant": true
+      }
+    }
+  ],
+  "39": [
+    {
+      "feature_id": 4674,
+      "vuln": {
+        "n": 903,
+        "n_fire": 889,
+        "freq": 0.9844961240310077,
+        "mean_nz": 16.584728240966797,
+        "mean_all": 16.32760238647461
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 940,
+        "freq": 0.9915611814345991,
+        "mean_nz": 17.552196502685547,
+        "mean_all": 17.404075622558594
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 248956.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20768.0,
+        "p": 8.654095388032192e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 9993,
+      "vuln": {
+        "n": 903,
+        "n_fire": 902,
+        "freq": 0.9988925802879292,
+        "mean_nz": 17.423198699951172,
+        "mean_all": 17.40390396118164
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 18.210851669311523,
+        "mean_all": 18.210851669311523
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 20,
+        "freq": 0.9090909090909091,
+        "mean_nz": 16.714614868164062,
+        "mean_all": 15.195104598999023
+      },
+      "test_vuln_vs_patched": {
+        "u": 245017.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 17755.0,
+        "p": 8.512928140191889e-09,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 11461,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 19.784181594848633,
+        "mean_all": 19.784181594848633
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 947,
+        "freq": 0.9989451476793249,
+        "mean_nz": 19.17124366760254,
+        "mean_all": 19.15102195739746
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 20.29489517211914,
+        "mean_all": 20.29489517211914
+      },
+      "test_vuln_vs_patched": {
+        "u": 581173.0,
+        "p": 8.372337934801485e-41,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 4134.0,
+        "p": 0.9999993443489075,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 4530,
+      "vuln": {
+        "n": 903,
+        "n_fire": 854,
+        "freq": 0.9457364341085271,
+        "mean_nz": 17.604928970336914,
+        "mean_all": 16.649621963500977
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 927,
+        "freq": 0.9778481012658228,
+        "mean_nz": 18.495567321777344,
+        "mean_all": 18.085853576660156
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 19,
+        "freq": 0.8636363636363636,
+        "mean_nz": 17.35137176513672,
+        "mean_all": 14.985275268554688
+      },
+      "test_vuln_vs_patched": {
+        "u": 272607.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 15332.5,
+        "p": 7.999523222679272e-05,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 13718,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 26.312448501586914,
+        "mean_all": 26.312448501586914
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 919,
+        "freq": 0.9694092827004219,
+        "mean_nz": 24.391075134277344,
+        "mean_all": 23.644935607910156
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 22.891984939575195,
+        "mean_all": 22.891984939575195
+      },
+      "test_vuln_vs_patched": {
+        "u": 620006.5,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 15166.0,
+        "p": 0.00013272391515783966,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 5577,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 33.00432586669922,
+        "mean_all": 33.00432586669922
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 35.81713104248047,
+        "mean_all": 35.81713104248047
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 36.79462814331055,
+        "mean_all": 36.79462814331055
+      },
+      "test_vuln_vs_patched": {
+        "u": 266020.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 6687.0,
+        "p": 0.9980124235153198,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 9080,
+      "vuln": {
+        "n": 903,
+        "n_fire": 899,
+        "freq": 0.9955703211517165,
+        "mean_nz": 17.759838104248047,
+        "mean_all": 17.681167602539062
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 823,
+        "freq": 0.8681434599156118,
+        "mean_nz": 17.09769630432129,
+        "mean_all": 14.843253135681152
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 627002.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 19481.0,
+        "p": 1.469861016754892e-12,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 11236,
+      "vuln": {
+        "n": 903,
+        "n_fire": 862,
+        "freq": 0.9545957918050941,
+        "mean_nz": 17.749862670898438,
+        "mean_all": 16.94394302368164
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 680,
+        "freq": 0.7172995780590717,
+        "mean_nz": 16.832759857177734,
+        "mean_all": 12.07413101196289
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 647089.0,
+        "p": 0.0,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 17908.0,
+        "p": 2.672451371310558e-09,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 2692,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 21.308977127075195,
+        "mean_all": 21.308977127075195
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 22.414705276489258,
+        "mean_all": 22.414705276489258
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 22.502206802368164,
+        "mean_all": 22.502206802368164
+      },
+      "test_vuln_vs_patched": {
+        "u": 276415.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 9420.0,
+        "p": 0.7812207341194153,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 15120,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 29.05399513244629,
+        "mean_all": 29.05399513244629
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 29.916316986083984,
+        "mean_all": 29.916316986083984
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 25.68218421936035,
+        "mean_all": 25.68218421936035
+      },
+      "test_vuln_vs_patched": {
+        "u": 305953.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20592.0,
+        "p": 2.56559206998218e-15,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 10011,
+      "vuln": {
+        "n": 903,
+        "n_fire": 1,
+        "freq": 0.0011074197120708748,
+        "mean_nz": 15.554908752441406,
+        "mean_all": 0.01722581312060356
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 59,
+        "freq": 0.06223628691983123,
+        "mean_nz": 16.08726692199707,
+        "mean_all": 1.0012117624282837
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 21.31932830810547,
+        "mean_all": 21.31932830810547
+      },
+      "test_vuln_vs_patched": {
+        "u": 401842.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 0.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 4157,
+      "vuln": {
+        "n": 903,
+        "n_fire": 901,
+        "freq": 0.9977851605758582,
+        "mean_nz": 18.283370971679688,
+        "mean_all": 18.24287986755371
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 18.96599769592285,
+        "mean_all": 18.96599769592285
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 294642.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20856.0,
+        "p": 4.997458919295706e-16,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 2191,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 40.13750076293945,
+        "mean_all": 40.13750076293945
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 39.01658248901367,
+        "mean_all": 39.01658248901367
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 47.42216491699219,
+        "mean_all": 47.42216491699219
+      },
+      "test_vuln_vs_patched": {
+        "u": 539956.0,
+        "p": 1.0351114098504408e-22,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 29.0,
+        "p": 1.0,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 12880,
+      "vuln": {
+        "n": 903,
+        "n_fire": 901,
+        "freq": 0.9977851605758582,
+        "mean_nz": 27.702226638793945,
+        "mean_all": 27.640871047973633
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 913,
+        "freq": 0.9630801687763713,
+        "mean_nz": 25.91678237915039,
+        "mean_all": 24.959938049316406
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 28.69402503967285,
+        "mean_all": 28.69402503967285
+      },
+      "test_vuln_vs_patched": {
+        "u": 545325.0,
+        "p": 9.374621838115673e-25,
+        "significant": true
+      },
+      "test_patched_vs_verified": {
+        "u": 5903.0,
+        "p": 0.9997527599334717,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 560,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 19.639665603637695,
+        "mean_all": 19.639665603637695
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 20.15709686279297,
+        "mean_all": 20.15709686279297
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 12,
+        "freq": 0.5454545454545454,
+        "mean_nz": 16.744604110717773,
+        "mean_all": 9.133420944213867
+      },
+      "test_vuln_vs_patched": {
+        "u": 274453.5,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 20714.0,
+        "p": 1.2109806641954894e-15,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 7535,
+      "vuln": {
+        "n": 903,
+        "n_fire": 653,
+        "freq": 0.7231450719822813,
+        "mean_nz": 17.39561653137207,
+        "mean_all": 12.579554557800293
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 832,
+        "freq": 0.8776371308016878,
+        "mean_nz": 18.343605041503906,
+        "mean_all": 16.099029541015625
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 274576.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 19580.0,
+        "p": 8.642455241042457e-13,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 9673,
+      "vuln": {
+        "n": 903,
+        "n_fire": 821,
+        "freq": 0.9091915836101883,
+        "mean_nz": 16.70061492919922,
+        "mean_all": 15.184059143066406
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 897,
+        "freq": 0.9462025316455697,
+        "mean_nz": 17.53767204284668,
+        "mean_all": 16.594188690185547
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 6,
+        "freq": 0.2727272727272727,
+        "mean_nz": 15.65332317352295,
+        "mean_all": 4.2690887451171875
+      },
+      "test_vuln_vs_patched": {
+        "u": 312213.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 19576.0,
+        "p": 9.426281370045198e-13,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 11930,
+      "vuln": {
+        "n": 903,
+        "n_fire": 7,
+        "freq": 0.007751937984496124,
+        "mean_nz": 17.283546447753906,
+        "mean_all": 0.13398097455501556
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 109,
+        "freq": 0.1149789029535865,
+        "mean_nz": 26.98923110961914,
+        "mean_all": 3.10319185256958
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 381800.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11627.0,
+        "p": 0.04622866213321686,
+        "significant": true
+      }
+    },
+    {
+      "feature_id": 5022,
+      "vuln": {
+        "n": 903,
+        "n_fire": 903,
+        "freq": 1.0,
+        "mean_nz": 17.902652740478516,
+        "mean_all": 17.902652740478516
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 948,
+        "freq": 1.0,
+        "mean_nz": 18.308725357055664,
+        "mean_all": 18.308725357055664
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 22,
+        "freq": 1.0,
+        "mean_nz": 18.165246963500977,
+        "mean_all": 18.165246963500977
+      },
+      "test_vuln_vs_patched": {
+        "u": 318577.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 11430.0,
+        "p": 0.2203729897737503,
+        "significant": false
+      }
+    },
+    {
+      "feature_id": 3060,
+      "vuln": {
+        "n": 903,
+        "n_fire": 59,
+        "freq": 0.06533776301218161,
+        "mean_nz": 15.369316101074219,
+        "mean_all": 1.0041967630386353
+      },
+      "patched": {
+        "n": 948,
+        "n_fire": 175,
+        "freq": 0.18459915611814345,
+        "mean_nz": 16.48666763305664,
+        "mean_all": 3.0434250831604004
+      },
+      "verified": {
+        "n": 22,
+        "n_fire": 0,
+        "freq": 0.0,
+        "mean_nz": 0.0,
+        "mean_all": 0.0
+      },
+      "test_vuln_vs_patched": {
+        "u": 374137.0,
+        "p": 1.0,
+        "significant": false
+      },
+      "test_patched_vs_verified": {
+        "u": 12353.0,
+        "p": 0.01356225460767746,
+        "significant": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "model": "9b",
+  "features": [13151, 10858],
+  "conditions": ["baseline", "ortho_13151", "ortho_10858", "ortho_both"],
+  "best_layer": 38,
+  "target_layer": 38,
+  "n_patched": 300,
+  "n_vuln": 300,
+  "limit": 300,
+  "seed": 42,
+  "direction_norms": {
+    "13151": 1.0,
+    "10858": 1.0
+  }
+}

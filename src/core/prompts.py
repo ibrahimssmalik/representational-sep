@@ -54,7 +54,7 @@ _JSON_SCHEMA_NOCWE = """\
     "reasoning": "brief explanation"
 }"""
 
-# CWE-Bench template with CWE instruction and cwe_class field removed (M2 experiment)
+# CWE-Bench template with CWE instruction and cwe_class field removed
 _CWE_BENCH_NOCWE_TEMPLATE = """\
 Analyze the provided code and determine if the code is vulnerable or safe.
 
@@ -74,7 +74,7 @@ def build_chat_messages(method_body: str, source: str = "cwe_bench") -> list[dic
     """Build the chat message list for a given sample.
 
     source: "cwe_bench"    — NC baseline prompt (CWE classification requested).
-            "cwe_bench_nocwe" — same code presentation, CWE label and field removed (M2).
+            "cwe_bench_nocwe" — same code presentation, CWE label and field removed.
             "securibench"  — taint-flow prompt (no CWE field, full servlet file).
     """
     if source == "securibench":

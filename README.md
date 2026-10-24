@@ -33,10 +33,12 @@ All pre-computed results are in `results/`. To reproduce the paper's figures and
 
 ```bash
 jupyter notebook notebooks/paper_numbers_validation.ipynb  # validates all cited numbers
+jupyter notebook notebooks/baseline_analysis.ipynb         # baseline flag-rate breakdown
 jupyter notebook notebooks/sae_feature_analysis.ipynb      # top features, logit lens, profiles
 jupyter notebook notebooks/probe_analysis.ipynb            # layer-wise AUROC curves
 jupyter notebook notebooks/steering_analysis.ipynb         # FPR vs. steering alpha
 jupyter notebook notebooks/weight_ortho_analysis.ipynb     # orthogonalisation results
+jupyter notebook notebooks/attention_analysis.ipynb        # attention head analysis
 jupyter notebook notebooks/stats_verification.ipynb        # McNemar / paired tests
 jupyter notebook notebooks/figures.ipynb                   # final paper figures
 ```
@@ -61,8 +63,12 @@ bsub < jobs/sae_ablation_layer18_9b.sh
 bsub < jobs/dir_ablation_layer18_9b.sh
 bsub < jobs/grad_attr_9b.sh
 bsub < jobs/grad_attr_layer18_9b.sh
+bsub < jobs/attention_9b.sh
 PROMPT=cwe   bsub < jobs/prompt_ablation_9b.sh
 PROMPT=nocwe bsub < jobs/prompt_ablation_9b.sh
+python scripts/compute_dm_directions.py          # CPU, ~6 min; run before the next two lines
+bsub < jobs/dm_ablation_layer18_9b.sh            # GPU, ~2 h
+python scripts/analyze_dm_ablation.py results/sae_ablation/dm_ablation_9b_<ts>   # CPU, ~10 min
 ```
 
 ---
@@ -80,15 +86,20 @@ results/
 ├── sae_decomp_layer18/
 │   └── vp_features_layer18.json   # V-vs-P feature ranking at layer 18
 ├── probe/
-│   ├── probe_auroc.json           # AUROC per layer (vc and vp contrasts)
-│   └── probe_auroc.png
+│   └── probe_auroc.json           # AUROC per layer (vc and vp contrasts)
 ├── steering/                      # layer-38 steering results (features 13151, 10858)
 ├── steering_layer18/              # layer-18 steering results (features 13781, 5780)
 ├── weight_ortho/                  # W_U orthogonalisation (layer 38)
 ├── weight_ortho_layer18/          # W_U orthogonalisation (layer 18)
 ├── grad_attr_9b/                  # gradient attribution at layer 38
 ├── grad_attr_layer18_9b/          # gradient attribution at layer 18
-└── prompt_ablation/               # cwe vs. nocwe prompt runs + feature activations
+├── attention/                     # attention head analysis (head_stats, top_heads)
+├── prompt_ablation/               # cwe vs. nocwe prompt runs + feature activations
+└── sae_ablation/
+    ├── sae_ablation_9b_{timestamp}/    # SAE zero-ablation run (features 13781, 5780)
+    ├── dir_ablation_9b_{timestamp}/    # directional ablation run
+    ├── dm_ablation_9b_{timestamp}/     # diff-of-means direction ablation run
+    └── dm_directions_9b.npz            # fitted V/P directions (42 layers)
 ```
 
 ---

@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "rates": {
+      "fpr": 0.9433333333333334,
+      "tpr": 0.9633333333333334,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 283,
+      "n_vuln_flagged": 289,
+      "parse_error_rate": 0.0016666666666666668
+    }
+  },
+  "dm_L18": {
+    "rates": {
+      "fpr": 0.93,
+      "tpr": 0.96,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 279,
+      "n_vuln_flagged": 288,
+      "parse_error_rate": 0.01
+    }
+  },
+  "dm_layerwise": {
+    "rates": {
+      "fpr": 0.9733333333333334,
+      "tpr": 0.9566666666666667,
+      "n_patched": 300,
+      "n_vuln": 300,
+      "n_patched_flagged": 292,
+      "n_vuln_flagged": 287,
+      "parse_error_rate": 0.006666666666666667
+    }
+  }
+}

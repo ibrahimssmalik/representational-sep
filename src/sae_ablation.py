@@ -22,7 +22,16 @@ Two modes (--mode):
                     (Arditi et al. directional ablation), so downstream layers
                     cannot rebuild the direction
 
-Four conditions:
+    dm           -- difference-of-means V/P directions (--direction-file) instead
+                    of SAE features; conditions baseline, dm_L{target} (target
+                    layer's direction, removed as in `directional`) and
+                    dm_layerwise (each layer's own direction projected out of
+                    its output, every layer from target on)
+
+--record-layers saves post-ablation final-prompt-token residuals per condition
+(acts_{condition}.npz), so probes can check whether V/P information survives.
+
+Four conditions (sae / directional modes):
     baseline      -- no intervention
     ablate_XXXXX  -- feature XXXXX ablated (per --mode)
     ablate_both   -- both features ablated simultaneously
@@ -182,6 +191,50 @@ def register_directional_ablation(model, Q: torch.Tensor, target_layer: int) -> 
     return handles
 
 
+def register_layerwise_ablation(model, directions: torch.Tensor, target_layer: int) -> list:
+    """
+    Project each layer's own direction directions[l] out of that layer's output
+    (residual stream) for every layer from target_layer onward. With
+    difference-of-means directions this equalises the V/P class means at every
+    one of those layers, so none of them encodes V vs P linearly.
+    """
+    layers = model.model.layers
+    return [
+        layers[l].register_forward_hook(make_directional_ablation_hook(directions[l][:, None]))
+        for l in range(target_layer, len(layers))
+    ]
+
+
+class FinalTokenRecorder:
+    """
+    Records the residual stream at the final prompt token for the given layers,
+    on the prefill pass only (generation steps have seq_len 1 and are skipped).
+    Register after any ablation hooks so it sees the post-ablation output.
+    """
+
+    def __init__(self, model, layers: list[int]):
+        self.layers = layers
+        self.current: dict[int, np.ndarray] = {}
+        self.rows: list[np.ndarray] = []
+        self._handles = [model.model.layers[l].register_forward_hook(self._hook(l)) for l in layers]
+
+    def _hook(self, l):
+        def hook(module, input, output):
+            h = output if isinstance(output, torch.Tensor) else output[0]
+            if h.shape[1] > 1 and l not in self.current:
+                self.current[l] = h[0, -1].float().cpu().numpy()
+        return hook
+
+    def end_sample(self):
+        self.rows.append(np.stack([self.current[l] for l in self.layers]))
+        self.current = {}
+
+    def remove(self) -> np.ndarray:
+        for h in self._handles:
+            h.remove()
+        return np.stack(self.rows)   # (n_samples, n_layers, d_model)
+
+
 def orthonormal_basis(sae, feature_ids: list[int]) -> torch.Tensor:
     """(d_model, k) orthonormal basis spanning the targeted W_dec rows."""
     D = sae.W_dec[feature_ids].detach().float()   # (k, d_model)
@@ -255,13 +308,20 @@ def compute_rates(predictions: list[dict]) -> dict:
     }
 
 
-def run_condition(label: str, tokenizer, model, samples, device, out_dir) -> dict:
+def run_condition(label: str, tokenizer, model, samples, device, out_dir, record_layers=None) -> dict:
     preds = []
     pred_path = out_dir / f"preds_{label}.json"
+    recorder = FinalTokenRecorder(model, record_layers) if record_layers else None
 
     for sample in tqdm(samples, desc=label):
         pred = run_inference(tokenizer, model, sample, device)
         preds.append(pred)
+        if recorder:
+            recorder.end_sample()
+
+    if recorder:
+        np.savez(out_dir / f"acts_{label}.npz", acts=recorder.remove(), layers=np.array(record_layers),
+                 ids=np.array([p["id"] for p in preds]), splits=np.array([p["split"] for p in preds]))
 
     with open(pred_path, "w") as f:
         json.dump(preds, f, indent=2)
@@ -289,11 +349,20 @@ def main():
     parser.add_argument("--layer-override", type=int, default=None,
                         help="Ablate at this layer instead of SAE decomposition best_layer")
     parser.add_argument("--run-id",       type=str, default=None)
-    parser.add_argument("--mode",         default="sae", choices=["sae", "directional"],
+    parser.add_argument("--mode",         default="sae", choices=["sae", "directional", "dm"],
                         help="sae: remove f_j * d_j at target layer only; "
                              "directional: project d_j out of the residual stream "
-                             "from target layer onward (Arditi et al.)")
+                             "from target layer onward (Arditi et al.); "
+                             "dm: same, with difference-of-means V/P directions from --direction-file")
+    parser.add_argument("--direction-file", type=Path, default=None,
+                        help="npz with 'directions' (n_layers, d_model), e.g. from "
+                             "scripts/compute_dm_directions.py (required for --mode dm)")
+    parser.add_argument("--record-layers", type=int, nargs="*", default=[],
+                        help="Save final-prompt-token residuals at these layers per condition "
+                             "(post-ablation), for probing whether V/P information survives")
     args = parser.parse_args()
+    if args.mode == "dm" and args.direction_file is None:
+        parser.error("--mode dm requires --direction-file")
 
     if torch.cuda.is_available():
         device = "cuda"
@@ -325,19 +394,28 @@ def main():
     release = _release(args.model)
     print(f"[sae_abl] SAE: {sae_id}")
 
-    # Load the full SAE (kept in memory for all conditions)
-    sae = load_sae(release, sae_id, device)
-
     wdec_norms = {}
-    for fid in args.features:
-        wdec_norms[fid] = float(sae.W_dec[fid].norm().item())
-        print(f"[sae_abl] Feature {fid}: W_dec norm = {wdec_norms[fid]:.4f}")
+    if args.mode == "dm":
+        # Difference-of-means directions replace SAE features; no SAE needed.
+        directions = torch.from_numpy(np.load(args.direction_file)["directions"]).float().to(device)
+        conditions: list[tuple[str, object]] = [
+            ("baseline",           None),
+            (f"dm_L{target_layer}", "single"),     # layer-target direction, removed from target layer onward
+            ("dm_layerwise",       "layerwise"),   # each layer's own direction, at every layer from target on
+        ]
+    else:
+        # Load the full SAE (kept in memory for all conditions)
+        sae = load_sae(release, sae_id, device)
 
-    conditions: list[tuple[str, list[int]]] = [("baseline", [])]
-    for fid in args.features:
-        conditions.append((f"ablate_{fid}", [fid]))
-    if len(args.features) > 1:
-        conditions.append(("ablate_both", list(args.features)))
+        for fid in args.features:
+            wdec_norms[fid] = float(sae.W_dec[fid].norm().item())
+            print(f"[sae_abl] Feature {fid}: W_dec norm = {wdec_norms[fid]:.4f}")
+
+        conditions = [("baseline", [])]
+        for fid in args.features:
+            conditions.append((f"ablate_{fid}", [fid]))
+        if len(args.features) > 1:
+            conditions.append(("ablate_both", list(args.features)))
 
     print("[sae_abl] Loading datasets ...")
     samples_all = []
@@ -365,7 +443,7 @@ def main():
     model_id = MODEL_2B if args.model == "2b" else MODEL_9B
     tokenizer, model = load_model(model_id, device=device)
 
-    prefix  = "sae_ablation" if args.mode == "sae" else "dir_ablation"
+    prefix  = {"sae": "sae_ablation", "directional": "dir_ablation", "dm": "dm_ablation"}[args.mode]
     run_id  = args.run_id or f"{prefix}_{args.model}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     out_dir = INTERVENTIONS_DIR / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -378,7 +456,15 @@ def main():
 
         # Register hooks for this condition (no-op for baseline)
         handles = []
-        if feat_ids and args.mode == "sae":
+        if args.mode == "dm":
+            if feat_ids == "single":
+                handles = register_directional_ablation(model, directions[target_layer][:, None], target_layer)
+            elif feat_ids == "layerwise":
+                handles = register_layerwise_ablation(model, directions, target_layer)
+            if handles:
+                print(f"  {len(handles)} hooks registered ({feat_ids}, layers {target_layer}-"
+                      f"{len(model.model.layers) - 1})")
+        elif feat_ids and args.mode == "sae":
             hook_fn = make_sae_ablation_hook(sae, feat_ids)
             handle  = model.model.layers[target_layer].register_forward_hook(hook_fn)
             handles.append(handle)
@@ -388,7 +474,7 @@ def main():
             print(f"  {len(handles)} directional-ablation hooks registered "
                   f"(layers {target_layer}-{len(model.model.layers) - 1}) for features {feat_ids}")
 
-        result = run_condition(label, tokenizer, model, samples, device, out_dir)
+        result = run_condition(label, tokenizer, model, samples, device, out_dir, args.record_layers)
         all_results[label] = {k: v for k, v in result.items() if k != "predictions"}
 
         for h in handles:
@@ -425,7 +511,10 @@ def main():
             "model":          args.model,
             "features":       args.features,
             "conditions":     [c[0] for c in conditions],
-            "method":         "sae_zero_ablation" if args.mode == "sae" else "directional_ablation",
+            "method":         {"sae": "sae_zero_ablation", "directional": "directional_ablation",
+                               "dm": "diff_of_means_ablation"}[args.mode],
+            "direction_file": str(args.direction_file) if args.direction_file else None,
+            "record_layers":  args.record_layers,
             "best_layer":     best_layer,
             "target_layer":   target_layer,
             "sae_id":         sae_id,

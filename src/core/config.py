@@ -36,4 +36,4 @@ PILE_FILTER_FREQ = 0.02
 # Output paths
 BASELINE_DIR = RESULTS_DIR / "baseline"
 SAE_DECOMP_DIR = RESULTS_DIR / "sae_decomp"
-INTERVENTIONS_DIR = RESULTS_DIR / "interventions"
+INTERVENTIONS_DIR = RESULTS_DIR / "sae_ablation"

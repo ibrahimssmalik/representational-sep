@@ -11,7 +11,7 @@ which came from a different machine and library versions.
 
 Also records, at the final prompt token, the layer-38 SAE activations of the
 features whose gradient attribution pointed at the " CWE" token (13151, 10858).
-This tests the second M2 claim directly: if the CWE token drives these
+This tests the claim directly: if the CWE token drives these
 features, they should drop under the nocwe prompt.
 
 Outputs (RESULTS_DIR / prompt_ablation / {prompt}_{subset}_{timestamp}/):
@@ -69,7 +69,7 @@ def load_sae_encoder(layer: int, device: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="M2: no-CWE prompt experiment")
+    parser = argparse.ArgumentParser(description="Prompt ablation: no-CWE prompt experiment")
     parser.add_argument("--prompt",   required=True, choices=["cwe", "nocwe"])
     parser.add_argument("--subset",   type=int, default=None,
                         help="Samples per class (seed-42, same draw as steering/weight_ortho). Omit for all.")
@@ -85,8 +85,8 @@ def main():
     run_id  = args.run_id or f"{args.prompt}_{tag}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     out_dir = RESULTS_DIR / "prompt_ablation" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[M2] prompt={args.prompt}  patched={len(patched)}  vuln={len(vuln)}", flush=True)
-    print(f"[M2] Output → {out_dir}", flush=True)
+    print(f"[prompt_abl] prompt={args.prompt}  patched={len(patched)}  vuln={len(vuln)}", flush=True)
+    print(f"[prompt_abl] Output → {out_dir}", flush=True)
 
     tokenizer, model = load_model(MODEL_9B)
     device = str(next(model.parameters()).device)
@@ -109,7 +109,7 @@ def main():
 
     results = []
     with ResidualStreamExtractor(model) as extractor, open(out_dir / "results.jsonl", "w") as f:
-        for s in tqdm(samples, desc=f"M2 {args.prompt}"):
+        for s in tqdm(samples, desc=f"prompt_abl {args.prompt}"):
             messages = build_chat_messages(s["method_body"], source=PROMPT_SOURCE[args.prompt])
             generated, acts = run_sample(tokenizer, model, messages, extractor,
                                          max_new_tokens=MAX_NEW_TOKENS, device=device)
@@ -131,14 +131,14 @@ def main():
 
     p = [r for r in results if r["split"] == "patched"]
     v = [r for r in results if r["split"] == "vulnerable"]
-    print(f"\n[M2] === prompt={args.prompt} ===")
+    print(f"\n[prompt_abl] === prompt={args.prompt} ===")
     print(f"  FPR = {sum(r['predicted_vuln'] for r in p)}/{len(p)} = {sum(r['predicted_vuln'] for r in p) / len(p):.1%}")
     print(f"  TPR = {sum(r['predicted_vuln'] for r in v)}/{len(v)} = {sum(r['predicted_vuln'] for r in v) / len(v):.1%}")
     print(f"  parse errors = {sum(r['parse_error'] is not None for r in results)}/{len(results)}")
     for fid in args.features:
         a = np.array([r["feature_acts"][str(fid)] for r in results])
         print(f"  L{args.layer} f{fid}: fires {np.mean(a > 0):.1%}, mean {a.mean():.3f}")
-    print(f"[M2] Done → {out_dir}")
+    print(f"[prompt_abl] Done → {out_dir}")
 
 
 if __name__ == "__main__":

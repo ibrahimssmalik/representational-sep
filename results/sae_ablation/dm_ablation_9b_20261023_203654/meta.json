@@ -1,0 +1,29 @@
+{
+  "model": "9b",
+  "features": [
+    13781,
+    5780
+  ],
+  "conditions": [
+    "baseline",
+    "dm_L18",
+    "dm_layerwise"
+  ],
+  "method": "diff_of_means_ablation",
+  "direction_file": "results/sae_ablation/dm_directions_9b.npz",
+  "record_layers": [
+    18,
+    24,
+    30,
+    38
+  ],
+  "best_layer": 38,
+  "target_layer": 18,
+  "sae_id": "layer_18/width_16k/average_l0_71",
+  "n_patched": 300,
+  "n_vuln": 300,
+  "limit": 300,
+  "seed": 42,
+  "timestamp": "2026-10-23T22:38:54.050669",
+  "wdec_norms": {}
+}
